@@ -1,4 +1,4 @@
-﻿@font-face {
+@font-face {
   font-family: 'DM Sans';
   src: url('./fonts/dm-sans.woff2') format('woff2');
   font-weight: 100 1000;
@@ -87,13 +87,15 @@ nav a:hover { color: var(--text); }
 .download .icon { width: 1rem; height: 1rem; }
 .download-format { margin-left: .2rem; color: var(--muted); font-size: .7rem; }
 
-/* Hero: oversized name, then contact and intro side by side, then highlights. */
+/* Hero: oversized name with a round portrait on its right, then contact and intro side by side, then highlights. */
 .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 6vw, 5rem); }
+.hero-top { display: flex; justify-content: space-between; align-items: center; gap: clamp(.75rem, 3vw, 3rem); }
+.hero-photo { flex: none; width: clamp(3.5rem, 19vw, 18rem); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: top; }
 .hero-name {
   display: flex;
   flex-direction: column;
   margin-left: -.05em;
-  font-size: clamp(3rem, 15vw, 12rem);
+  font-size: clamp(2rem, 12vw, 12rem);
   font-weight: 750;
   line-height: .86;
   letter-spacing: -.065em;
@@ -438,6 +440,7 @@ h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
 
 @media (max-width: 32rem) {
   .brand { font-size: .9rem; }
+  .hero-name { font-size: 11vw; }
   .download { gap: .4rem; padding: .5rem .8rem; font-size: .85rem; }
   .download-format { display: none; }
   nav a { font-size: .88rem; }
@@ -454,6 +457,7 @@ h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
   /* On load: the name rises line by line, then the details fade in. CSS only, so it runs before JavaScript. */
   .hero-name span { animation: rise 1s var(--ease-out) backwards; }
   .hero-name span + span { animation-delay: .08s; }
+  .hero-photo { animation: fade-up .9s var(--ease-out) .2s backwards; }
   .hero-meta, .metrics { animation: fade-up .9s var(--ease-out) .35s backwards; }
   .metrics { animation-delay: .5s; }
 
@@ -557,6 +561,7 @@ h3 { font-size: 1.05rem; font-weight: 600; line-height: 1.35; }
   .career-row { break-inside: avoid; }
   .hero, .section { padding-block: .85rem; }
   .hero-name { font-size: 3rem; }
+  .hero-photo { width: 6rem; animation: none !important; }
   h2 { font-size: 1.6rem; }
   .site-footer { background: white; color: black; }
   .footer-statement { background: none; -webkit-text-fill-color: currentColor; font-size: 1.4rem; }
